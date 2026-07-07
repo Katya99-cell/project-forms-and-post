@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Добро пожаловать на сайт!</h1>
+    <p>Это уникальный контент главной страницы.</p>
+
+<form method="post" action="/">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Сохранить</button>
+</form>
+    </div>
+{% endblock %}

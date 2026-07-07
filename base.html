@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Мой проект{% endblock %}</title>
+</head>
+<body>
+
+    <header>
+        <h1>Навигация сайта</h1>
+    </header>
+
+    <!-- Сюда Django автоматически вставит контент из дочерних шаблонов -->
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Подключение вложенного подшаблона -->
+    {% include 'includes/footer.html' %}
+
+</body>
+</html>
