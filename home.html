@@ -1,13 +1,89 @@
-{% extends 'base.html' %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Главная страница</title>
+    <!-- Подключаем Bootstrap для красивых стилей форм (необязательно, но рекомендуется) -->
+    <link rel="stylesheet" href="https://jsdelivr.net">
+    <style>
+        body { padding: 20px; font-family: sans-serif; }
+        .errorlist { color: red; list-style-type: none; padding-left: 0; font-size: 14px; }
+        .form-group { margin-bottom: 15px; }
+    </style>
+</head>
+<body>
 
-{% block content %}
-    <h1>Добро пожаловать на сайт!</h1>
-    <p>Это уникальный контент главной страницы.</p>
+    <nav>
+        <p><strong>Навигация сайта</strong></p>
+    </nav>
 
-<form method="post" action="/">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Сохранить</button>
-</form>
-    </div>
-{% endblock %}
+    <main>
+        <h1>Добро пожаловать на сайт!</h1>
+        <p>Это уникальный контент главной страницы.</p>
+
+        <!-- Тег <form> обязателен! method="post" отправляет данные во views.py -->
+        <form method="post" novalidate style="max-width: 500px;">
+            <!-- csrf_token защищает Django от подделки запросов. Без него будет ошибка 403 -->
+            {% csrf_token %}
+
+            <!-- Вывод общих ошибок формы, если они есть -->
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <!-- Поле: Имя -->
+            <div class="form-group">
+                <label for="{{ form.first_name.id_for_label }}">{{ form.first_name.label }}:</label>
+                {{ form.first_name }}
+                {{ form.first_name.errors }}
+            </div>
+
+            <!-- Поле: Фамилия -->
+            <div class="form-group">
+                <label for="{{ form.last_name.id_for_label }}">{{ form.last_name.label }}:</label>
+                {{ form.last_name }}
+                {{ form.last_name.errors }}
+            </div>
+
+            <!-- Поле: Email -->
+            <div class="form-group">
+                <label for="{{ form.email.id_for_label }}">{{ form.email.label }}:</label>
+                {{ form.email }}
+                {{ form.email.errors }}
+            </div>
+
+            <!-- Поле: Название проекта -->
+            <div class="form-group">
+                <label for="{{ form.title.id_for_label }}">{{ form.title.label }}:</label>
+                {{ form.title }}
+                <!-- Здесь Django автоматически выведет ошибку про слово "тест" из clean_title -->
+                {{ form.title.errors }}
+            </div>
+
+            <!-- Поле: Описание проекта -->
+            <div class="form-group">
+                <label for="{{ form.description.id_for_label }}">{{ form.description.label }}:</label>
+                {{ form.description }}
+                {{ form.description.errors }}
+            </div>
+
+            <!-- Поле: Приоритет -->
+            <div class="form-group">
+                <label for="{{ form.priority.id_for_label }}">{{ form.priority.label }}:</label>
+                {{ form.priority }}
+                {{ form.priority.errors }}
+            </div>
+
+            <!-- Кнопка отправки формы -->
+            <button type="submit" class="btn btn-primary mt-3">Сохранить</button>
+        </form>
+    </main>
+
+    <footer style="margin-top: 50px;">
+        <p>© 2026 Мой Django Проект. Все права защищены.</p>
+    </footer>
+
+</body>
+</html>

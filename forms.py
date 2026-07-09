@@ -1,10 +1,25 @@
+# catalog/forms.py
 from django import forms
 
 class ProjectItemForm(forms.Form):
+    first_name = forms.CharField(
+        max_length=50, 
+        label="Имя",
+        widget=forms.TextInput(attrs={'class': 'form-control'})
+    )
+    last_name = forms.CharField(
+        max_length=50, 
+        label="Фамилия",
+        widget=forms.TextInput(attrs={'class': 'form-control'})
+    )
+    email = forms.EmailField(
+        label="Электронная почта",
+        widget=forms.EmailInput(attrs={'class': 'form-control'})
+    )
     title = forms.CharField(
         max_length=100,
-        label="Название проекта",  # <-- ПРОВЕРЬТЕ, ЕСТЬ ЛИ ТУТ ЗАПЯТАЯ
-        widget=forms.TextInput(attrs={'placeholder': 'Введите название'}), # <-- И ТУТ
+        label="Название проекта",
+        widget=forms.TextInput(attrs={'placeholder': 'Введите название'}),
         error_messages={'required': 'Пожалуйста, заполните это поле!'}
     )
     description = forms.CharField(
@@ -17,9 +32,9 @@ class ProjectItemForm(forms.Form):
         widget=forms.Select()
     )
 
-    # Скрипт кастомной проверки валидности (контекстная ошибка)
+    # Кастомная проверка валидности названия
     def clean_title(self):
         title = self.cleaned_data.get('title')
-        if "тест" in title.lower():
+        if title and "тест" in title.lower():
             raise forms.ValidationError("Название не должно содержать слово 'тест'.")
         return title
